@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雑貨屋 栄 - 大宮で見つける、日常を彩る面白い雑貨たち</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* カスタムスタイル */
+        @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            color: #475569; /* slate-600 */
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-bg {
+            background-size: cover;
+            background-position: center;
+            transition: background-image 1s ease-in-out;
+        }
+        .loader {
+            border: 4px solid #f3f3f3; /* Light grey */
+            border-top: 4px solid #f59e0b; /* Amber-500 */
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-amber-50">
+
+    <!-- ヘッダー -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-amber-600" style="font-family: 'Playfair Display', serif;">雑貨屋 栄</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#concept" class="text-gray-600 hover:text-amber-600 transition duration-300">コンセプト</a>
+                <a href="#items" class="text-gray-600 hover:text-amber-600 transition duration-300">商品</a>
+                <a href="#gallery" class="text-gray-600 hover:text-amber-600 transition duration-300">ギャラリー</a>
+                <a href="#faq" class="text-gray-600 hover:text-amber-600 transition duration-300">よくある質問</a>
+                <a href="#info" class="text-gray-600 hover:text-amber-600 transition duration-300">店舗情報</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- モバイルメニュー -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#concept" class="block py-2 text-gray-600 hover:text-amber-600">コンセプト</a>
+            <a href="#items" class="block py-2 text-gray-600 hover:text-amber-600">商品</a>
+            <a href="#gallery" class="block py-2 text-gray-600 hover:text-amber-600">ギャラリー</a>
+            <a href="#faq" class="block py-2 text-gray-600 hover:text-amber-600">よくある質問</a>
+            <a href="#info" class="block py-2 text-gray-600 hover:text-amber-600">店舗情報</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ヒーローセクション -->
+        <section id="hero" class="hero-bg relative min-h-screen flex items-center justify-center text-white text-center bg-gray-600">
+             <div id="hero-loader" class="loader"></div>
+            <div class="absolute inset-0 bg-black/40"></div>
+            <div class="relative z-10 p-6">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4 drop-shadow-lg">日常に、小さな発見とトキメキを。</h1>
+                <p class="text-lg md:text-2xl drop-shadow-md">あなたの「お気に入り」が見つかる場所</p>
+            </div>
+        </section>
+
+        <!-- コンセプトセクション -->
+        <section id="concept" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-amber-600">CONCEPT</h2>
+                    <p class="text-gray-500 mt-2">私たちのお店について</p>
+                </div>
+                <div class="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-12">
+                    <div class="md:w-1/2">
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">「ただいま」と帰りたくなる、<br>あなたの宝箱のようなお店。</h3>
+                        <p class="text-base leading-relaxed text-gray-600">
+                            「雑貨屋 栄」は、ただモノを売るだけのお店ではありません。扉を開けた瞬間、まるで宝箱をひっくり返したようなワクワク感に包まれる。そんな空間を目指しています。<br><br>
+                            国内外からセレクトしたユニークな雑貨、作家さんの想いがこもった一点物、クスッと笑える面白いアイテムたち。毎日がちょっぴり楽しくなる、あなただけの「宝物」を探しに、ぜひ遊びに来てください。
+                        </p>
+                    </div>
+                    <div class="md:w-1/2 w-full aspect-video bg-gray-200 rounded-lg shadow-lg flex items-center justify-center">
+                        <div id="concept-image-loader" class="loader"></div>
+                        <img id="concept-image" class="hidden w-full h-full object-cover rounded-lg" alt="コンセプトを表現する画像">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- メニューセクション -->
+        <section id="items" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-amber-600">ITEMS</h2>
+                    <p class="text-gray-500 mt-2">おすすめの商品</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- 商品1 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                        <div class="w-full aspect-video bg-gray-200 flex items-center justify-center">
+                           <div id="product-image-1-loader" class="loader"></div>
+                           <img id="product-image-1" class="hidden w-full h-full object-cover" alt="作家もの手作りマグカップ">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">作家もの手作りマグカップ</h3>
+                            <p class="text-gray-600 text-sm">地元作家が一つひとつ手作りした、温かみのあるマグカップ。それぞれに表情があり、世界に一つだけのデザインです。</p>
+                        </div>
+                    </div>
+                    <!-- 商品2 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                         <div class="w-full aspect-video bg-gray-200 flex items-center justify-center">
+                           <div id="product-image-2-loader" class="loader"></div>
+                           <img id="product-image-2" class="hidden w-full h-full object-cover" alt="どうぶつ型ペーパークリップ">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">どうぶつ型ステーショナリー</h3>
+                            <p class="text-gray-600 text-sm">デスクワークを楽しくする、ユニークな動物たちの文房具。書類をまとめたり、メモを貼ったりするのが楽しくなります。</p>
+                        </div>
+                    </div>
+                    <!-- 商品3 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                         <div class="w-full aspect-video bg-gray-200 flex items-center justify-center">
+                           <div id="product-image-3-loader" class="loader"></div>
+                           <img id="product-image-3" class="hidden w-full h-full object-cover" alt="北欧デザインのリネンエプロン">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">北欧デザインのリネンエプロン</h3>
+                            <p class="text-gray-600 text-sm">シンプルで飽きのこないデザインが魅力。使うほどに風合いが増すリネン素材で、毎日の家事をちょっと特別な時間に変えてくれます。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ギャラリーセクション -->
+        <section id="gallery" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-amber-600">GALLERY</h2>
+                    <p class="text-gray-500 mt-2">お店の雰囲気</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="w-full aspect-square bg-gray-200 rounded-lg shadow-lg flex items-center justify-center">
+                       <div id="gallery-image-1-loader" class="loader"></div>
+                       <img id="gallery-image-1" class="hidden w-full h-full object-cover rounded-lg" alt="宝箱のような店内">
+                    </div>
+                    <div class="w-full aspect-square bg-gray-200 rounded-lg shadow-lg flex items-center justify-center lg:col-span-2">
+                       <div id="gallery-image-2-loader" class="loader"></div>
+                       <img id="gallery-image-2" class="hidden w-full h-full object-cover rounded-lg" alt="こだわりの商品棚">
+                    </div>
+                    <div class="w-full aspect-square bg-gray-200 rounded-lg shadow-lg flex items-center justify-center col-span-1 sm:col-span-2 lg:col-span-3">
+                       <div id="gallery-image-3-loader" class="loader"></div>
+                       <img id="gallery-image-3" class="hidden w-full h-full object-cover rounded-lg" alt=" charmingな外観">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- よくある質問セクション -->
+        <section id="faq" class="py-16 md:py-24">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-amber-600">Q & A</h2>
+                    <p class="text-gray-500 mt-2">よくあるご質問</p>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="font-bold text-lg mb-2 text-amber-700">Q. 商品はどこから仕入れていますか？</h3>
+                        <p class="text-gray-600">A. 当店では、店主が国内外を旅して出会ったユニークなアイテムや、地域の作家さんが心を込めて作った作品などをセレクトしています。ここでしか出会えない一点物も多数ございます。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="font-bold text-lg mb-2 text-amber-700">Q. プレゼント用のラッピングは可能ですか？</h3>
+                        <p class="text-gray-600">A. はい、無料で承っております。オリジナルの包装紙で可愛くラッピングさせていただきますので、お気軽にスタッフまでお申し付けください。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="font-bold text-lg mb-2 text-amber-700">Q. 駐車場はありますか？</h3>
+                        <p class="text-gray-600">A. 申し訳ございませんが、専用駐車場はございません。お近くのコインパーキングをご利用いただけますようお願いいたします。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 店舗情報セクション -->
+        <section id="info" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-amber-600">INFORMATION</h2>
+                    <p class="text-gray-500 mt-2">店舗情報</p>
+                </div>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/2">
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-start">
+                                <span class="font-bold w-24 flex-shrink-0">店舗名</span>
+                                <span>雑貨屋 栄</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="font-bold w-24 flex-shrink-0">住所</span>
+                                <span>埼玉県さいたま市大宮区宮町X-X-X</span>
+                            </li>
+                             <li class="flex items-start">
+                                <span class="font-bold w-24 flex-shrink-0">営業時間</span>
+                                <span>11:00 - 19:00 (火曜定休)</span>
+                            </li>
+                             <li class="flex items-start">
+                                <span class="font-bold w-24 flex-shrink-0">電話番号</span>
+                                <span>048-123-4567</span>
+                            </li>
+                             <li class="flex items-start">
+                                <span class="font-bold w-24 flex-shrink-0">アクセス</span>
+                                <span>JR「大宮駅」東口より徒歩8分</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2 h-80 md:h-auto bg-gray-200 rounded-lg shadow-md">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d25865.00008064377!2d139.6074288402484!3d35.90558667503934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018c1237a35b131%3A0x65935f52c6855108!2z5aSn6YeY6aeF!5e0!3m2!1sja!2sjp!4v1678888888888!5m2!1sja!2sjp" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-slate-800 text-white text-center py-6">
+        <div class="container mx-auto px-6">
+            <p>&copy; <span id="current-year"></span> 雑貨屋 栄. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        // --- モバイルメニューのトグル ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- フッターの年を自動更新 ---
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // --- 画像生成ロジック ---
+        const apiKey = ""; // APIキーは空のままにします
+
+        // 指数バックオフ付きのfetchラッパー
+        async function fetchWithBackoff(url, options, retries = 5, delay = 1000) {
+            try {
+                const response = await fetch(url, options);
+                if (!response.ok) {
+                    if (response.status === 429 && retries > 0) { // Too Many Requests
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        return fetchWithBackoff(url, options, retries - 1, delay * 2);
+                    }
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            } catch (error) {
+                console.error("Fetch error:", error);
+                if (retries > 0) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return fetchWithBackoff(url, options, retries - 1, delay * 2);
+                }
+                throw error;
+            }
+        }
+
+        /**
+         * AIで画像を生成する
+         * @param {string} prompt 画像生成のプロンプト
+         * @returns {Promise<string|null>} base64形式の画像データURL、またはエラーの場合はnull
+         */
+        async function generateImage(prompt) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+            const payload = {
+                instances: [{ prompt: prompt }],
+                parameters: { "sampleCount": 1 }
+            };
+
+            try {
+                const result = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (result.predictions && result.predictions.length > 0 && result.predictions[0].bytesBase64Encoded) {
+                    return `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                } else {
+                    console.error('画像データの取得に失敗しました:', result);
+                    return null;
+                }
+            } catch (error) {
+                console.error('画像生成APIの呼び出し中にエラーが発生しました:', error);
+                return null;
+            }
+        }
+
+        /**
+         * 画像をロードして表示し、ローダーを管理する
+         * @param {string} targetId - 画像を表示する要素のID ('hero' または 'img' タグのID)
+         * @param {string} loaderId - ローダー要素のID
+         * @param {string} prompt - 画像生成のプロンプト
+         */
+        async function loadImage(targetId, loaderId, prompt) {
+            const loader = document.getElementById(loaderId);
+            const target = document.getElementById(targetId);
+
+            if (!target || !loader) {
+                console.error(`要素が見つかりません: targetId=${targetId}, loaderId=${loaderId}`);
+                return;
+            }
+
+            loader.style.display = 'block';
+            if (target.tagName === 'IMG') {
+                target.style.display = 'none';
+            }
+
+            const imageUrl = await generateImage(prompt);
+
+            if (imageUrl) {
+                 if (target.tagName === 'IMG') {
+                    target.src = imageUrl;
+                    target.style.display = 'block';
+                } else {
+                    // ヒーローセクションのような背景画像の場合
+                    target.style.backgroundImage = `url(${imageUrl})`;
+                }
+            } else {
+                // エラー発生時はローダーを非表示にし、代替スタイルを適用
+                target.style.backgroundColor = '#e5e7eb'; // gray-200
+            }
+            loader.style.display = 'none';
+        }
+
+        // --- ページ上のすべての画像を順番に読み込む ---
+        async function loadAllImagesSequentially() {
+            const imagesToLoad = [
+                {
+                    targetId: 'hero',
+                    loaderId: 'hero-loader',
+                    prompt: "A warm, inviting photo of the inside of a cozy, sunlit general store. Shelves are filled with unique, colorful items. The atmosphere is charming and whimsical. shallow depth of field, photorealistic."
+                },
+                {
+                    targetId: 'concept-image',
+                    loaderId: 'concept-image-loader',
+                    prompt: "A close-up shot of a customer's hands happily holding a unique, handcrafted ceramic mug. The background is a soft blur of the charming general store. Warm, gentle lighting, photorealistic."
+                },
+                {
+                    targetId: 'product-image-1',
+                    loaderId: 'product-image-1-loader',
+                    prompt: "A set of unique, handcrafted ceramic mugs with slightly irregular shapes and earthy glazes, displayed on a rustic wooden shelf. Soft, natural light. photorealistic, detailed."
+                },
+                {
+                    targetId: 'product-image-2',
+                    loaderId: 'product-image-2-loader',
+                    prompt: "A collection of whimsical, colorful, animal-shaped stationery items, like paper clips and sticky notes, artfully arranged on a clean, white desk. Playful and cute. macro shot, photorealistic."
+                },
+                {
+                    targetId: 'product-image-3',
+                    loaderId: 'product-image-3-loader',
+                    prompt: "A stylish, high-quality linen apron in a natural beige color, hanging on a simple hook against a clean, white wall. Minimalist, Scandinavian design aesthetic. photorealistic."
+                },
+                {
+                    targetId: 'gallery-image-1',
+                    loaderId: 'gallery-image-1-loader',
+                    prompt: "Wide-angle shot of the interior of a charming general store in Japan. Wooden shelves are packed with interesting goods, plants hang from the ceiling, and warm light fills the space. Cozy and inviting. photorealistic."
+                },
+                {
+                    targetId: 'gallery-image-2',
+                    loaderId: 'gallery-image-2-loader',
+                    prompt: "A beautifully arranged display shelf in a general store. A mix of ceramics, glassware, and textiles are artfully placed. The lighting is soft and focused. shallow depth of field, photorealistic."
+                },
+                {
+                    targetId: 'gallery-image-3',
+                    loaderId: 'gallery-image-3-loader',
+                    prompt: "The charming exterior of a small, independent general store on a quiet street in Omiya, Japan. A wooden sign, large display window, and potted plants by the entrance. Welcoming and quaint. photorealistic."
+                }
+            ];
+
+            for (const image of imagesToLoad) {
+                await loadImage(image.targetId, image.loaderId, image.prompt);
+            }
+        }
+
+        // --- DOMの読み込みが完了したら画像生成を開始 ---
+        document.addEventListener('DOMContentLoaded', loadAllImagesSequentially);
+
+    </script>
+</body>
+</html>
